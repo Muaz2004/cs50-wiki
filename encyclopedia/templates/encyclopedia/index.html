@@ -1,0 +1,13 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+    <h1>All Entries</h1>
+    <hr>
+    <ul>
+        {% for entry_name in entry %}
+            <li><a href="{% url 'display' entry_name %}">{{ entry_name }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

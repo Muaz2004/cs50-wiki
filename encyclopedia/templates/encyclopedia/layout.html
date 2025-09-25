@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Wiki{% endblock %}</title>
+    <style>
+        /* Main container with flex layout */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        
+        .left-section {
+            width: 30%;  /* Take 30% of the space */
+            height: 100vh;
+            padding: 20px;
+            background-color: #f4f4f4;  
+        }
+
+    
+        .right-section {
+            width: 65%;  /* Take 65% of the space */
+            padding: 20px;
+        }
+
+        /* Specific styles for headers and lists */
+        h1 {
+            margin-top: 0; /* No space from top */
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+        }
+
+        ul {
+            margin-top: 10px;  /* Space from the 'Wiki' section*/
+            font-size: 1.2em;    /* Adjust the font size for readability */
+        }
+
+        form {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main container to divide the page -->
+    <div class="container">
+        <!-- Left Section: Search Form, Random Page, Create New Page -->
+        <div class="left-section">
+            <h2 style="font-size: larger; font-style: italic;">Wiki</h2>
+
+            <hr>
+            <form action="{% url 'search' %}" method="post">
+                {% csrf_token %}
+                <input type="search" name="search" placeholder="search entry" style="margin: 0;">
+                <input type="submit" value="submit" style="margin: 0;">
+            </form>
+            <br>
+            <a href="{% url 'index' %}">Home</a> <br><br>
+            <a href="{% url 'random_page' %}">Random Page</a> <br><br>
+            <a href="{% url 'create' %}">Create New Page</a>
+        </div>
+
+        <!-- Right Section: Content Block (this will be replaced by child templates) -->
+        <div class="right-section">
+            {% block body %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

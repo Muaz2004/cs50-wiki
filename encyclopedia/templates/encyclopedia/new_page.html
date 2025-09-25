@@ -1,0 +1,13 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block body %}
+<form action="{% url 'create' %}" method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Write file title" required>
+
+    <label for="ta">Content</label>
+    <textarea name="content" id="ta" rows="10" cols="50" placeholder="Write your content here..." required></textarea>
+
+    <input type="submit" value="Submit">
+</form>
+{% endblock %}
